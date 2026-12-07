@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Niru Creation">
+  <!-- Niru Creation mark: a pipe-cleaner bloom whose stem bends into a little "n" -->
+  <defs>
+    <g id="petal">
+      <path d="M60 58 C48 40 50 20 60 14 C70 20 72 40 60 58Z" fill="#f7b6cd" stroke="#d63f78" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M60 50 C55 39 55 28 60 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5" opacity=".9"/>
+    </g>
+    <path id="stem" d="M60 52 V70 M40 106 V88 C40 76 50 70 60 70 C70 70 80 76 80 88 V106"/>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="#fff4f8"/>
+  <use href="#stem" fill="none" stroke="#2f8a6e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#stem" fill="none" stroke="#8fdcb4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 5"/>
+  <g transform="translate(60 42) scale(.64) translate(-60 -58)">
+    <use href="#petal"/>
+    <use href="#petal" transform="rotate(72 60 58)"/>
+    <use href="#petal" transform="rotate(144 60 58)"/>
+    <use href="#petal" transform="rotate(216 60 58)"/>
+    <use href="#petal" transform="rotate(288 60 58)"/>
+    <circle cx="60" cy="58" r="10" fill="#f4b400" stroke="#c98a00" stroke-width="3"/>
+    <circle cx="57" cy="55" r="3" fill="#fff" opacity=".85"/>
+  </g>
+</svg>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niru Creation</title>
+<meta name="description" content="Niru Creation: handmade pipe-cleaner flower bouquets, baby shower hampers, return gifts and chocolate favours, made to order for your occasion.">
+<meta property="og:title" content="Niru Creation">
+<meta property="og:description" content="Handmade flower bouquets, hampers and return gifts, made to order.">
+<meta property="og:image" content="assets/img/p12.jpg">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Niru Creation home">
+      <img src="assets/logo-mark.svg" alt="">
+      <span><b>Niru</b><small>CREATION</small></span>
+    </a>
+    <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="links" id="links">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#build">Build a bouquet</a></li>
+      <li><a href="#occasions">Occasions</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="btn small bag" id="bagBtn" aria-label="Open enquiry list">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h16l-1.2 11H5.2z"/><path d="M8.5 9a3.5 3.5 0 0 1 7 0"/></svg>
+      <span>Enquiry</span><i id="bagCount">0</i>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="band hero" aria-labelledby="heroTitle">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 id="heroTitle">Flowers that never wilt, gifts made by hand</h1>
+      </div>
+      <div>
+        <p class="lede">Niru Creation shapes bouquets petal by petal from soft chenille wire, and packs hampers and return gifts for baby showers, birthdays and every function in between.</p>
+        <div class="cta">
+          <a class="btn" href="#shop">Browse the collection</a>
+          <a class="btn ghost" href="#build">Build your bouquet</a>
+        </div>
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="2" stroke-linecap="round"><path d="M12 21c-5-3-8-6.5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3.5C20 14.5 17 18 12 21z"/></svg>Handmade to order</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Custom name tags</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="2" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg>Bulk orders for events</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="line" aria-label="Featured creations">
+      <svg viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-10 18 Q500 62 1010 18" fill="none" stroke="var(--rose)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-10 18 Q500 62 1010 18" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 9" opacity=".7"/>
+      </svg>
+      <div class="tags" id="heroTags"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="shop" aria-labelledby="shopTitle">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="shopTitle">The collection</h2>
+        <p style="margin-top:12px">Every piece is made after you order, so colours, wraps and tags can change to suit you. Add what you like to your enquiry and we'll reply with a price.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band builder" id="build" aria-labelledby="buildTitle">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="buildTitle">Design your own bouquet</h2>
+        <p style="margin-top:12px">Pick the flowers, the wrap and the ribbon. Your sketch goes with your enquiry, and we'll make it by hand.</p>
+      </div>
+    </div>
+    <div class="studio">
+      <div class="stage">
+        <svg id="bq" viewBox="0 0 400 440" role="img" aria-label="Preview of your bouquet"></svg>
+        <p class="sum" id="bqSum"></p>
+      </div>
+      <div class="ctrls">
+        <fieldset><legend>Flower</legend><div class="opts" id="fType"></div></fieldset>
+        <fieldset><legend>Petal colour</legend><div class="opts" id="fCol"></div><p class="hint" id="colHint" hidden>Sunflowers always stay sunny yellow.</p></fieldset>
+        <div><label class="l" for="stems">Number of stems</label>
+          <div class="range"><input type="range" id="stems" min="1" max="12" value="5"><output id="stemsOut" for="stems">5</output></div></div>
+        <fieldset><legend>Wrap</legend><div class="opts" id="fWrap"></div></fieldset>
+        <fieldset><legend>Ribbon</legend><div class="opts" id="fRib"></div></fieldset>
+        <label class="field"><span>Gift tag message</span><input type="text" id="tagMsg" maxlength="22" placeholder="Happy birthday, Riya"></label>
+        <div class="cta">
+          <button class="btn" id="addBq">Add this bouquet to enquiry</button>
+          <button class="btn ghost" id="surprise">Surprise me</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="occasions" aria-labelledby="occTitle">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="occTitle">Made for your occasion</h2>
+      <p>Tell us the function, the number of guests and your colours. We'll put together favours, hampers and bouquets that match.</p>
+    </div>
+    <div class="occ" id="occ"></div>
+  </div>
+</section>
+
+<section class="band reels" aria-labelledby="reelTitle">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="reelTitle">See them up close</h2>
+        <p style="margin-top:12px">Short clips from recent orders. Tap a clip to play.</p>
+      </div>
+      <div class="arrows"><button id="rPrev" aria-label="Previous clip">&larr;</button><button id="rNext" aria-label="Next clip">&rarr;</button></div>
+    </div>
+    <div class="reel-row" id="reels"></div>
+  </div>
+</section>
+
+<section class="band" id="gallery" aria-labelledby="galTitle">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="galTitle">From our table</h2>
+      <p>Hampers, favours and bouquets packed for real functions. Tap any photo to see it large.</p>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--blush)" aria-labelledby="howTitle">
+  <div class="wrap">
+    <div class="head"><h2 id="howTitle">How ordering works</h2></div>
+    <ol class="steps">
+      <li><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--card)"/><path d="M20 24h32a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H34l-9 7v-7h-5a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4z" fill="none" stroke="var(--rose)" stroke-width="3" stroke-linejoin="round"/><path d="M26 33h20M26 39h12" stroke="var(--rose)" stroke-width="3" stroke-linecap="round"/></svg><h3>Tell us the plan</h3><p>Send your enquiry with the occasion, date, quantity and colours.</p></li>
+      <li><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--card)"/><rect x="20" y="18" width="32" height="38" rx="4" fill="none" stroke="var(--skyd)" stroke-width="3"/><path d="M27 28h18M27 35h18M27 42h10" stroke="var(--skyd)" stroke-width="3" stroke-linecap="round"/></svg><h3>Get a design and quote</h3><p>We reply with ideas, photos of similar pieces and a price.</p></li>
+      <li><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--card)"/><g transform="translate(36 34)"><g fill="#f7b6cd" stroke="var(--rose)" stroke-width="2.5"><ellipse rx="5" ry="11" cy="-11"/><ellipse rx="5" ry="11" cy="-11" transform="rotate(72)"/><ellipse rx="5" ry="11" cy="-11" transform="rotate(144)"/><ellipse rx="5" ry="11" cy="-11" transform="rotate(216)"/><ellipse rx="5" ry="11" cy="-11" transform="rotate(288)"/></g><circle r="5" fill="var(--sun)"/></g><path d="M36 46v14" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round"/></svg><h3>We make it by hand</h3><p>Each petal is bent and shaped, then wrapped and tied with ribbon.</p></li>
+      <li><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--card)"/><rect x="18" y="30" width="36" height="24" rx="3" fill="none" stroke="var(--leaf)" stroke-width="3"/><path d="M15 24h42v6H15zM36 24v30" fill="none" stroke="var(--leaf)" stroke-width="3" stroke-linejoin="round"/><path d="M36 24c-4-8-12-7-10-2 1 2 6 2 10 2zm0 0c4-8 12-7 10-2-1 2-6 2-10 2z" fill="none" stroke="var(--rose)" stroke-width="2.5"/></svg><h3>Ready for your day</h3><p>Collect your order or arrange delivery, packed and ready to give.</p></li>
+    </ol>
+
+    <div class="care">
+      <div>
+        <h2>Why chenille flowers</h2>
+        <p class="lede" style="margin-top:14px">They are soft, bright and keep their shape for years, so the gift stays on a shelf long after real flowers would fade.</p>
+        <ul>
+          <li>No water, no wilting, no pollen</li>
+          <li>Any colour, including blue and black that real flowers can't do</li>
+          <li>Light and safe to carry home from a function</li>
+          <li>Care: dust gently with a soft brush and keep out of strong sun so colours stay bright</li>
+        </ul>
+      </div>
+      <div>
+        <details open><summary>Can you make bulk return gifts?</summary><p>Yes. Hampers, favours, stationery kits and chocolate pops are made in sets for functions. Tell us the guest count and date when you enquire.</p></details>
+        <details><summary>Can you add names or a theme?</summary><p>Tags, toppers and ribbons can carry names, dates and your colour theme, such as "Boy or Girl?" for a baby shower.</p></details>
+        <details><summary>How early should I order?</summary><p>Everything is made by hand, so message as soon as you know your date. Large orders need more time than a single bouquet.</p></details>
+        <details><summary>Do you deliver?</summary><p>Ask us about pickup or delivery in your area when you send your enquiry.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="ctTitle">
+  <div class="wrap cgrid">
+    <div>
+      <h2 id="ctTitle">Send us your enquiry</h2>
+      <p class="lede" style="margin-top:14px">Fill in a few details and we'll open WhatsApp with your message ready to send.</p>
+      <div class="ways" id="ways"></div>
+      <p class="note" id="sampleNote" hidden>The phone number, email and Instagram shown here are samples. Replace them at the top of app.js before going live.</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label class="field"><span>Your name</span><input type="text" id="fName" autocomplete="name" required></label>
+      <label class="field"><span>Phone</span><input type="tel" id="fPhone" autocomplete="tel" inputmode="tel"></label>
+      <label class="field"><span>Occasion</span>
+        <select id="fOcc"><option>Baby shower</option><option>Birthday</option><option>Wedding or haldi</option><option>Festival</option><option>Corporate gifting</option><option>Just a gift</option></select></label>
+      <label class="field"><span>Date needed</span><input type="date" id="fDate"></label>
+      <label class="field"><span>Quantity</span><input type="number" id="fQty" min="1" value="1" inputmode="numeric"></label>
+      <label class="field"><span>Budget (optional)</span><input type="text" id="fBudget" placeholder="₹ per piece or total"></label>
+      <div class="field full"><span>In your enquiry</span><div class="picked" id="picked"></div></div>
+      <label class="field full"><span>Message</span><textarea id="fMsg" placeholder="Colours, theme, names for tags…"></textarea></label>
+      <div class="full cta"><button class="btn" type="submit">Prepare my WhatsApp message</button></div>
+      <div class="done" id="done" hidden></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/logo-mark.svg" alt=""><span><b>Niru</b><small>CREATION</small></span></a>
+    <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#build">Build a bouquet</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a href="brand.html">Brand kit</a></nav>
+    <p class="copy">© <span id="yr"></span> Niru Creation. Handmade with love.</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your enquiry" aria-hidden="true">
+  <header><h3>Your enquiry</h3><button class="x" id="closeDrawer" aria-label="Close">&times;</button></header>
+  <ul id="bagList"></ul>
+  <footer><a class="btn" href="#contact" id="toForm">Continue to details</a><button class="btn ghost" id="clearBag">Clear list</button></footer>
+</aside>
+
+<dialog id="lb" aria-label="Photo viewer">
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <div class="lbx"><button id="lbPrev" aria-label="Previous photo">&larr;</button><button id="lbClose" aria-label="Close">&times;</button><button id="lbNext" aria-label="Next photo">&rarr;</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
