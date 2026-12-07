@@ -6,7 +6,7 @@
    LAYOUT  title across the top, tag line full width beneath; stacked and swipeable on phones */
 
 :root{
-  color-scheme:light dark;
+  color-scheme:light only;
   --bg:light-dark(#ffffff,#1b0e19);
   --ink:light-dark(#33172c,#fbe8f0);
   --soft:light-dark(#6e4c64,#d6b6c8);
@@ -26,8 +26,8 @@
   --text:"DM Sans",system-ui,sans-serif;
   --r:22px;
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light only}
+:root[data-theme=dark]{color-scheme:light only}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip}
