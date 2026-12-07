@@ -6,28 +6,28 @@
    LAYOUT  title across the top, tag line full width beneath; stacked and swipeable on phones */
 
 :root{
-  color-scheme:light only;
-  --bg:light-dark(#ffffff,#1b0e19);
-  --ink:light-dark(#33172c,#fbe8f0);
-  --soft:light-dark(#6e4c64,#d6b6c8);
-  --blush:light-dark(#fde6ef,#2a1426);
-  --blush2:light-dark(#fbd3e2,#3a1b34);
-  --rose:light-dark(#d23a73,#f07aa6);
-  --on-rose:light-dark(#ffffff,#1b0e19);
-  --sky:light-dark(#e2f0fc,#132131);
-  --skyd:light-dark(#2d6aa1,#8cc4f2);
+  color-scheme:only light;
+  --bg:#ffffff;
+  --ink:#33172c;
+  --soft:#6e4c64;
+  --blush:#fde6ef;
+  --blush2:#fbd3e2;
+  --rose:#d23a73;
+  --on-rose:#ffffff;
+  --sky:#e2f0fc;
+  --skyd:#2d6aa1;
   --sun:#f4b400;
-  --leaf:light-dark(#2f8a6e,#7fd1a8);
-  --card:light-dark(#ffffff,#241322);
-  --line:light-dark(#f0cbd9,#43243d);
+  --leaf:#2f8a6e;
+  --card:#ffffff;
+  --line:#f0cbd9;
   --plum:#33172c;
   --script:"Great Vibes",cursive;
   --display:"Fraunces",Georgia,serif;
   --text:"DM Sans",system-ui,sans-serif;
   --r:22px;
 }
-:root[data-theme=light]{color-scheme:light only}
-:root[data-theme=dark]{color-scheme:light only}
+:root[data-theme=light]{color-scheme:only light}
+:root[data-theme=dark]{color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip}
