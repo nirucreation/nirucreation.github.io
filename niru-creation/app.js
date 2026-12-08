@@ -3,8 +3,9 @@
 const CONFIG = {
   whatsapp: '919022398987',          // country code + number, digits only
   phoneShow: '+91 90223 98987',
-  email: '',                         // add an email to show an Email card in Contact
+  email: 'nidhij758@gmail.com',
   instagram: '',                     // add an Instagram handle (without @) to show an Instagram card
+  address: ['B/707 Krishna Kunj, Salasar Brij Bhoomi', 'Opposite Maxus Mall, Bhayander West', 'Thane 401101'],
   sample: false
 };
 
@@ -311,11 +312,33 @@ const ph = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="var(--
 const em = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="var(--skyd)"/><rect x="12" y="15" width="20" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M12 16l10 7 10-7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>';
 const ig = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#e0679a"/><rect x="13" y="13" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="22" r="4.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="27.3" cy="16.7" r="1.3" fill="#fff"/></svg>';
 const wac = `<span class="wac">${WA_ICON}</span>`;
+const pin = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="var(--leaf)"/><path d="M22 12a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="19" r="2.6" fill="#fff"/></svg>';
 $('#ways').innerHTML = `<a href="${HELLO}" target="_blank" rel="noopener">${wac}<span>WhatsApp<small>${CONFIG.phoneShow}</small></span></a>
   <a href="tel:+${CONFIG.whatsapp}">${ph}<span>Call<small>${CONFIG.phoneShow}</small></span></a>
-  ${CONFIG.email ? `<a href="mailto:${CONFIG.email}">${em}<span>Email<small>${CONFIG.email}</small></span></a>` : ''}
-  ${CONFIG.instagram ? `<a href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">${ig}<span>Instagram<small>@${CONFIG.instagram}</small></span></a>` : ''}`;
-$('#sampleNote').hidden = !CONFIG.sample;
+  ${CONFIG.email ? `<a class="mail" href="mailto:${CONFIG.email}">${em}<span>Email<small>${CONFIG.email}</small></span></a>` : ''}
+  ${CONFIG.instagram ? `<a href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">${ig}<span>Instagram<small>@${CONFIG.instagram}</small></span></a>` : ''}
+  ${CONFIG.address ? `<a class="addr" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.address.join(', '))}" target="_blank" rel="noopener">${pin}<span>Visit or collect<small>${CONFIG.address.join('<br>')}</small></span></a>` : ''}`;
+
+/* contact form: WhatsApp or email */
+let ctVia = 'wa';
+$('#ctForm').addEventListener('click', e => { const b = e.target.closest('button[type=submit]'); if (b) ctVia = b.value; });
+$('#ctForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  if (!v('#cName')) { $('#cName').focus(); toast('Please add your name'); return; }
+  if (!v('#cMsg')) { $('#cMsg').focus(); toast('Please write a message'); return; }
+  const lines = ['Name: ' + v('#cName'), v('#cPhone') && 'Phone: ' + v('#cPhone'), v('#cEmail') && 'Email: ' + v('#cEmail'), 'About: ' + $('#cAbout').value].filter(Boolean).concat('', v('#cMsg'));
+  const url = ctVia === 'mail'
+    ? `mailto:${CONFIG.email}?subject=${encodeURIComponent('Website enquiry: ' + $('#cAbout').value)}&body=${encodeURIComponent('Hi Niru Creation,\n\n' + lines.join('\n'))}`
+    : wa('Hi Niru Creation! I have a question.\n\n' + lines.join('\n'));
+  const done = $('#ctDone');
+  done.hidden = false;
+  done.innerHTML = ctVia === 'mail'
+    ? `<b>Your email is ready.</b><span class="hint">If your email app didn't open, write to <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.</span>`
+    : `<b>Your message is ready.</b><span class="hint">If WhatsApp didn't open, tap the button below and press send.</span><div class="cta"><a class="btn wa" href="${url}" target="_blank" rel="noopener"><span class="ico">${WA_ICON}</span>Open WhatsApp</a></div>`;
+  if (ctVia === 'mail') location.href = url;
+  else if (!window.open(url, '_blank', 'noopener')) done.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
 
 /* ---------- nav ---------- */
 $('#menuBtn').onclick = () => { const l = $('#links'), o = !l.classList.contains('open'); l.classList.toggle('open', o); $('#menuBtn').setAttribute('aria-expanded', o); };

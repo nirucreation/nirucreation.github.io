@@ -9,20 +9,21 @@
 <meta name="description" content="Niru Creation: handmade chenille bouquets, personalised chocolate hampers, baby shower favours, return gifts, painted stones and bulk event orders. Order on WhatsApp.">
 <meta property="og:title" content="Niru Creation">
 <meta property="og:description" content="Handmade bouquets, hampers, return gifts and event orders. Order on WhatsApp.">
-<meta property="og:image" content="assets/img/hamper-girl.jpg">
-<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<meta property="og:image" content="https://nirucreation.github.io/niru-creation/assets/og.jpg">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Niru Creation","description":"Handmade chenille bouquets, personalised chocolate hampers, baby shower favours, return gifts and event orders.","url":"https://nirucreation.github.io/","image":"https://nirucreation.github.io/niru-creation/assets/og.jpg","logo":"https://nirucreation.github.io/niru-creation/assets/icon-192.png","telephone":"+91-90223-98987","email":"nidhij758@gmail.com","address":{"@type":"PostalAddress","streetAddress":"B/707 Krishna Kunj, Salasar Brij Bhoomi, Opposite Maxus Mall, Bhayander West","addressLocality":"Thane","postalCode":"401101","addressRegion":"Maharashtra","addressCountry":"IN"}}</script>
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Niru Creation home">
-      <img src="assets/logo-mark.svg" alt="">
-      <span><b>Niru</b><small>CREATION</small></span>
+      <img src="assets/logo-sm.png" alt="Niru Creation" width="280" height="223">
     </a>
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -44,7 +45,7 @@
 <section class="band hero" aria-labelledby="heroTitle">
   <div class="wrap">
     <div class="top">
-      <div><h1 id="heroTitle">Handmade gifts for every celebration</h1></div>
+      <div><img class="herologo" src="assets/logo.webp" alt="Niru Creation. Craft, gift, happiness." width="1536" height="1024"><h1 id="heroTitle">Handmade gifts for every celebration</h1></div>
       <div>
         <p class="lede">Chenille bouquets that never wilt, personalised chocolate hampers, return gifts and event favours, all made to order. Pick what you love and order in a few taps on WhatsApp.</p>
         <div class="cta">
@@ -215,12 +216,26 @@
 <section class="band contact" id="contact" aria-labelledby="ctTitle">
   <div class="wrap cgrid">
     <div>
-      <h2 id="ctTitle">Say hello</h2>
+      <h2 id="ctTitle">Contact us</h2>
       <p class="lede" style="margin-top:14px">The quickest way to reach us is WhatsApp. Send a photo of anything you've seen elsewhere and we'll tell you how we'd make it.</p>
-      <div class="cta" style="margin-top:24px"><a class="btn wa big" id="ctWa" target="_blank" rel="noopener"><span class="ico" data-ico="wa"></span>Chat on WhatsApp</a></div>
-      <p class="note" id="sampleNote" hidden>The phone number, email and Instagram shown here are samples. Replace them at the top of app.js before going live.</p>
+      <div class="cta" style="margin:24px 0 28px"><a class="btn wa big" id="ctWa" target="_blank" rel="noopener"><span class="ico" data-ico="wa"></span>Chat on WhatsApp</a></div>
+      <div class="ways" id="ways"></div>
     </div>
-    <div class="ways" id="ways"></div>
+    <form class="form" id="ctForm" novalidate>
+      <h3 class="full">Send us a message</h3>
+      <label class="field"><span>Your name</span><input type="text" id="cName" autocomplete="name" required></label>
+      <label class="field"><span>Phone or WhatsApp</span><input type="tel" id="cPhone" autocomplete="tel" inputmode="tel" placeholder="+91"></label>
+      <label class="field"><span>Email (optional)</span><input type="email" id="cEmail" autocomplete="email"></label>
+      <label class="field"><span>About</span>
+        <select id="cAbout"><option>An order or price</option><option>A custom design</option><option>Bulk or event order</option><option>Delivery</option><option>An existing order</option><option>Feedback</option><option>Something else</option></select></label>
+      <label class="field full"><span>Message</span><textarea id="cMsg" required placeholder="Tell us what you're looking for, how many, and when you need it."></textarea></label>
+      <div class="full cta">
+        <button class="btn wa" type="submit" value="wa"><span class="ico" data-ico="wa"></span>Send on WhatsApp</button>
+        <button class="btn ghost" type="submit" value="mail">Send by email</button>
+      </div>
+      <p class="hint full">By sending this you agree to our <a href="policy.html#privacy">privacy policy</a>.</p>
+      <div class="done" id="ctDone" hidden></div>
+    </form>
   </div>
 </section>
 
@@ -228,8 +243,8 @@
 
 <footer class="band">
   <div class="wrap">
-    <a class="logo" href="#top"><img src="assets/logo-mark.svg" alt=""><span><b>Niru</b><small>CREATION</small></span></a>
-    <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#trending">Trending</a><a href="#events">Event orders</a><a href="#build">Build a bouquet</a><a href="#gallery">Gallery</a><a href="brand.html">Brand kit</a></nav>
+    <a class="logo flogo" href="#top" aria-label="Niru Creation home"><img src="assets/logo-sm.png" alt="Niru Creation" width="280" height="223"></a>
+    <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#trending">Trending</a><a href="#events">Event orders</a><a href="#build">Build a bouquet</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a href="policy.html">Policies</a><a href="brand.html">Brand kit</a></nav>
     <p class="copy">© <span id="yr"></span> Niru Creation. Handmade with love.</p>
   </div>
 </footer>
@@ -243,6 +258,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
