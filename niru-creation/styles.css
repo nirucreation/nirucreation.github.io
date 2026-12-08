@@ -355,3 +355,23 @@ dialog figcaption{font-size:16px;text-align:center}
 .policy .toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .policy .toc a{background:#fff;border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 2px var(--line)}
 .policy .box{background:var(--blush);border-radius:20px;padding:20px 22px;margin-top:14px}
+
+/* v9: reviews and bottom-left pop-ups */
+.reviews .head{margin-bottom:28px}
+.rvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-bottom:28px}
+.rv{margin:0;background:var(--blush);border-radius:24px;padding:24px;display:grid;gap:12px;align-content:start}
+.rv blockquote{margin:0;font-size:17px;line-height:1.6}
+.rv figcaption small{display:block;color:var(--soft);font-size:14px}
+.stars{color:#f4b400;letter-spacing:2px;font-size:18px}.stars i{color:#ecd9e1;font-style:normal}
+.rvask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;background:var(--sky);border-radius:28px;padding:clamp(20px,3vw,32px)}
+.rvask h3{font-size:22px}.rvask p{color:var(--soft);margin-top:6px;max-width:56ch}
+.nudge{position:fixed;left:18px;bottom:18px;z-index:34;width:min(340px,calc(100vw - 110px));background:#fff;border-radius:20px;box-shadow:0 18px 40px -14px rgba(51,23,44,.45),0 0 0 1px var(--line);transform:translateY(24px);opacity:0;transition:transform .35s,opacity .35s;pointer-events:none}
+.nudge.on{transform:none;opacity:1;pointer-events:auto}
+.nudge .nl{display:flex;gap:12px;align-items:center;padding:10px 34px 10px 10px;text-decoration:none;color:var(--ink)}
+.nudge img{width:58px;height:58px;border-radius:14px;object-fit:cover;flex:none}
+.nudge small{display:block;font-size:12px;font-weight:700;color:var(--rose);text-transform:uppercase;letter-spacing:.06em}
+.nudge b{display:block;font:600 16px/1.25 var(--display);margin:2px 0}
+.nudge .nl>span>span{display:block;font-size:13px;color:var(--soft);line-height:1.35}
+.nudge .nx{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:50%;background:var(--blush);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+@media(max-width:600px){.nudge{left:12px;bottom:12px}.nudge img{width:48px;height:48px}.nudge b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.nudge{transition:opacity .2s;transform:none}}

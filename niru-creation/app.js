@@ -81,6 +81,11 @@ const GALLERY = [
   ['panda-bouquet.jpg', 'Panda chocolate bouquet'], ['p06.jpg', 'A full baby shower order'],
   ['imli-bombs.jpg', 'Imli bombs'], ['p04.jpg', 'Flower pot favours']
 ];
+/* Reviews: add real customer reviews here, newest first.
+   Only add words a customer actually sent you, with their permission to show them.
+   { name: 'Priya S.', place: 'Mira Road', product: 'Baby shower flower pots', stars: 5, text: 'What they wrote' } */
+const REVIEWS = [];
+
 const REELS = [
   ['v1.mp4', 'poster1.jpg', 'Baby shower hampers'], ['v2.mp4', 'poster2.jpg', 'Chocolate lollipops'],
   ['v3.mp4', 'poster3.jpg', 'Lollipop flavours', true], ['v4.mp4', 'poster4.jpg', 'Shirt and tie favours'],
@@ -346,4 +351,38 @@ $('#links').addEventListener('click', e => { if (e.target.closest('a')) { $('#li
 $('#yr').textContent = new Date().getFullYear();
 
 renderChips(); renderGrid(); renderCtrls(); renderBq();
+
+/* ---------- reviews ---------- */
+const starRow = n => `<span class="stars" aria-label="${n} out of 5 stars">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
+if (REVIEWS.length) {
+  $('#rvGrid').innerHTML = REVIEWS.map(r => `<figure class="rv">${starRow(r.stars || 5)}<blockquote>${esc(r.text)}</blockquote><figcaption><b>${esc(r.name)}</b>${r.place ? ', ' + esc(r.place) : ''}${r.product ? `<small>${esc(r.product)}</small>` : ''}</figcaption></figure>`).join('');
+} else {
+  $('#rvGrid').hidden = true;
+  $('#rvLede').textContent = 'Every order is made by hand. Reviews from our customers will appear here soon.';
+}
+$('#rvWa').href = wa('Hi Niru Creation! Here is my review of my order:\n\nWhat I ordered: \nMy rating (out of 5): \nWhat I thought: \n\nYou can / can\'t show this on your website.');
+
+/* ---------- bottom-left pop-ups: real reviews and trending pieces ---------- */
+const NUDGES = [
+  ...REVIEWS.map(r => ({ tag: '★'.repeat(r.stars || 5) + ' Customer review', title: r.name + (r.place ? ', ' + r.place : ''), text: '“' + (r.text.length > 90 ? r.text.slice(0, 88) + '…' : r.text) + '”', href: '#reviews', img: (PRODUCTS.find(p => p.name === r.product) || {}).img })),
+  ...TRENDING.map(id => PRODUCTS.find(p => p.id === id)).filter(p => p && p.img !== 'stone').map(p => ({ tag: 'Trending now', title: p.name, text: 'Tap to ask about it on WhatsApp', href: askAbout(p.name), img: p.img })),
+  { tag: 'Event orders', title: 'Planning a function?', text: 'Favours and hampers in bulk, made to your theme', href: '#events', img: 'p06.jpg' }
+];
+const NUDGE_SHOW = 5000, NUDGE_GAP = 3000;   // on screen for 5 s, then 3 s before the next one
+let nIdx = 0, nTimer;
+const nudge = $('#nudge');
+const showNudge = () => {
+  if (sessionStorage.getItem('nudgeOff')) return;
+  const n = NUDGES[nIdx++ % NUDGES.length];
+  $('#nudgeTag').textContent = n.tag; $('#nudgeTitle').textContent = n.title; $('#nudgeText').textContent = n.text;
+  const img = $('#nudgeImg'); img.hidden = !n.img; if (n.img) img.src = IMG + n.img;
+  const link = $('#nudgeLink'); link.href = n.href;
+  if (n.href.startsWith('#')) link.removeAttribute('target'); else link.target = '_blank';
+  nudge.hidden = false; requestAnimationFrame(() => nudge.classList.add('on'));
+  nTimer = setTimeout(() => { nudge.classList.remove('on'); nTimer = setTimeout(showNudge, NUDGE_GAP); }, NUDGE_SHOW);
+};
+$('#nudgeX').onclick = () => { clearTimeout(nTimer); nudge.classList.remove('on'); sessionStorage.setItem('nudgeOff', '1'); };
+nudge.addEventListener('mouseenter', () => clearTimeout(nTimer));
+nudge.addEventListener('mouseleave', () => { nTimer = setTimeout(() => { nudge.classList.remove('on'); nTimer = setTimeout(showNudge, NUDGE_GAP); }, 2000); });
+setTimeout(showNudge, 4000);
 }
