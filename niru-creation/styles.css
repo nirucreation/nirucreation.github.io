@@ -344,7 +344,7 @@ dialog figcaption{font-size:16px;text-align:center}
 
 /* v8: contact form and address */
 .contact .form{background:var(--blush)}
-.ways a.addr,.ways a.mail{grid-column:1/-1}
+.ways a.addr,.ways a.mail,.ways a.ig{grid-column:1/-1}
 .ways{align-items:start}
 .ways a.addr small{line-height:1.5}
 .form .hint a{color:inherit}
@@ -408,3 +408,13 @@ dialog figcaption{font-size:16px;text-align:center}
   .nudge small{font-size:11px}
 }
 @media(max-width:600px) and (max-height:700px){.nudge{display:none}}
+
+/* v11: local gifts section */
+.local .head{margin-bottom:28px}.local .head p{max-width:72ch;color:var(--soft)}
+.locgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.locgrid a{display:grid;gap:8px;align-content:start;text-decoration:none;color:var(--ink);background:var(--blush);border-radius:22px;padding:22px;transition:transform .2s}
+.locgrid a:hover{transform:translateY(-3px)}
+.locgrid h3{font-size:19px}.locgrid p{color:var(--soft);font-size:15px;line-height:1.55}
+.locgrid span{color:var(--rose);font-weight:600;font-size:15px}
+@media(max-width:1000px){.locgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.locgrid{gap:10px}.locgrid a{padding:16px}.locgrid h3{font-size:16px}.locgrid p{font-size:14px}}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /niru-creation/brand.html
+
+Sitemap: https://nirucreation.github.io/sitemap.xml

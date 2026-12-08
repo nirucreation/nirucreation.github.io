@@ -4,7 +4,7 @@ const CONFIG = {
   whatsapp: '919022398987',          // country code + number, digits only
   phoneShow: '+91 90223 98987',
   email: 'nidhij758@gmail.com',
-  instagram: '',                     // add an Instagram handle (without @) to show an Instagram card
+  instagram: 'niru_creations',       // Instagram handle (without @); shows the Instagram card
   address: ['B/707 Krishna Kunj, Salasar Brij Bhoomi', 'Opposite Maxus Mall, Bhayander West', 'Thane 401101'],
   sample: false
 };
@@ -173,6 +173,7 @@ $('#more').onclick = () => { showAll = true; renderGrid(); };
 const setCat = c => { cat = c; showAll = false; renderChips(); renderGrid(); };
 $('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setCat(b.dataset.c); });
 $('#cats').addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '#shop') setCat(a.dataset.c); });
+$('#locLinks').addEventListener('click', e => { const a = e.target.closest('a[data-c]'); if (a) setCat(a.dataset.c); });
 const trendList = TRENDING.map(id => PRODUCTS.find(p => p.id === id));
 $('#trow').innerHTML = trendList.map((p, i) => card(p, i, 'trend')).join('');
 const openFrom = e => {
@@ -328,7 +329,7 @@ const pin = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="var(-
 $('#ways').innerHTML = `<a href="${HELLO}" target="_blank" rel="noopener">${wac}<span>WhatsApp<small>${CONFIG.phoneShow}</small></span></a>
   <a href="tel:+${CONFIG.whatsapp}">${ph}<span>Call<small>${CONFIG.phoneShow}</small></span></a>
   ${CONFIG.email ? `<a class="mail" href="mailto:${CONFIG.email}">${em}<span>Email<small>${CONFIG.email}</small></span></a>` : ''}
-  ${CONFIG.instagram ? `<a href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">${ig}<span>Instagram<small>@${CONFIG.instagram}</small></span></a>` : ''}
+  ${CONFIG.instagram ? `<a class="ig" href="https://www.instagram.com/${CONFIG.instagram}/" target="_blank" rel="noopener">${ig}<span>Instagram<small>@${CONFIG.instagram}</small></span></a>` : ''}
   ${CONFIG.address ? `<a class="addr" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.address.join(', '))}" target="_blank" rel="noopener">${pin}<span>Visit or collect<small>${CONFIG.address.join('<br>')}</small></span></a>` : ''}`;
 
 /* contact form: WhatsApp or email */
