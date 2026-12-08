@@ -159,12 +159,18 @@ const card = (p, i, list) => `<article class="card">
     <button class="ph" data-i="${i}" data-list="${list}" aria-label="View ${p.name} larger" ${p.img === 'stone' ? 'disabled' : `style="--bg:url('${IMG + p.img}')"`}>${p.img === 'stone' ? pic('stone') : `<img src="${IMG + p.img}" alt="${p.name}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.15)this.parentNode.classList.add('wide')">`}${p.hot ? '<span class="badge">Trending</span>' : ''}</button>
     <span class="cat">${catName(p.cats[0])}</span><h3>${p.name}</h3><p>${p.desc}</p>${waBtn(p)}</article>`;
 const renderChips = () => { $('#chips').innerHTML = FILTERS.map(([id, n]) => `<button class="chip" aria-pressed="${id === cat}" data-c="${id}">${n}</button>`).join(''); };
+/* show the first few designs, then a "Show all" button (fewer on phones) */
+let showAll = false;
+const firstFew = () => matchMedia('(max-width:600px)').matches ? 8 : 12;
 const renderGrid = () => {
-  const l = shown();
-  $('#grid').innerHTML = l.map((p, i) => card(p, i, 'shop')).join('');
+  const l = shown(), n = showAll ? l.length : Math.min(l.length, firstFew());
+  $('#grid').innerHTML = l.slice(0, n).map((p, i) => card(p, i, 'shop')).join('');
   $('#count').textContent = `${l.length} ${l.length === 1 ? 'design' : 'designs'}${cat === 'all' ? '' : ' in ' + catName(cat)}`;
+  $('#more').hidden = n >= l.length;
+  $('#more').textContent = `Show all ${l.length} designs`;
 };
-const setCat = c => { cat = c; renderChips(); renderGrid(); };
+$('#more').onclick = () => { showAll = true; renderGrid(); };
+const setCat = c => { cat = c; showAll = false; renderChips(); renderGrid(); };
 $('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setCat(b.dataset.c); });
 $('#cats').addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '#shop') setCat(a.dataset.c); });
 const trendList = TRENDING.map(id => PRODUCTS.find(p => p.id === id));
@@ -309,7 +315,8 @@ $('#rNext').onclick = () => slide($('#reels'), 1);
 
 /* ---------- gallery ---------- */
 const galList = GALLERY.map(([f, c]) => [IMG + f, c]);
-$('#gal').innerHTML = GALLERY.map(([f, c], i) => `<button data-i="${i}" aria-label="View: ${c}"><img src="${IMG + f}" alt="${c}" loading="lazy"></button>`).join('');
+$('#gal').innerHTML = GALLERY.map(([f, c], i) => `<button data-i="${i}" ${i >= 8 ? 'class="extra"' : ''} aria-label="View: ${c}"><img src="${IMG + f}" alt="${c}" loading="lazy"></button>`).join('');
+$('#galMore').onclick = () => { $('#gal').classList.remove('clip'); $('#galMore').hidden = true; };
 $('#gal').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openLb(galList, +b.dataset.i); });
 
 /* ---------- contact ---------- */

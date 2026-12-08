@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Niru Creation","description":"Handmade chenille bouquets, personalised chocolate hampers, baby shower favours, return gifts and event orders.","url":"https://nirucreation.github.io/","image":"https://nirucreation.github.io/niru-creation/assets/og.jpg","logo":"https://nirucreation.github.io/niru-creation/assets/icon-192.png","telephone":"+91-90223-98987","email":"nidhij758@gmail.com","address":{"@type":"PostalAddress","streetAddress":"B/707 Krishna Kunj, Salasar Brij Bhoomi, Opposite Maxus Mall, Bhayander West","addressLocality":"Thane","postalCode":"401101","addressRegion":"Maharashtra","addressCountry":"IN"}}</script>
 </head>
 <body>
@@ -95,6 +95,7 @@
     <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
+    <div class="morewrap"><button class="btn ghost" id="more" hidden></button></div>
   </div>
 </section>
 
@@ -179,7 +180,8 @@
 <section class="band" id="gallery" aria-labelledby="galTitle">
   <div class="wrap">
     <div class="head"><h2 id="galTitle">From our table</h2><p>Bouquets, hampers and favours made for real celebrations. Tap any photo to see it large.</p></div>
-    <div class="gal" id="gal"></div>
+    <div class="gal clip" id="gal"></div>
+    <div class="morewrap phone"><button class="btn ghost" id="galMore">Show more photos</button></div>
   </div>
 </section>
 
@@ -271,6 +273,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
