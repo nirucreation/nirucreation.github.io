@@ -1,48 +1,84 @@
 {
 /* ---------- Business details: change these before going live ---------- */
 const CONFIG = {
-  whatsapp: '919876543210',          // country code + number, digits only
-  phoneShow: '+91 98765 43210',
-  email: 'hello@nirucreation.in',
-  instagram: 'nirucreation',
-  sample: true                       // set to false once the details above are real
+  whatsapp: '919022398987',          // country code + number, digits only
+  phoneShow: '+91 90223 98987',
+  email: '',                         // add an email to show an Email card in Contact
+  instagram: '',                     // add an Instagram handle (without @) to show an Instagram card
+  sample: false
 };
 
 const IMG = 'assets/img/';
-const CATS = ['All', 'Bouquets', 'Baby shower', 'Return gifts', 'Chocolates'];
+/* Categories: id, name, short line, picture ('stone' draws the painted-stone illustration) */
+const CATEGORIES = [
+  ['bouquets', 'Chenille bouquets', 'Flowers that never wilt', 'lily-blush.jpg'],
+  ['hampers', 'Chocolate hampers', 'Personalised with names and photos', 'hamper-girl.jpg'],
+  ['baby', 'Baby shower', 'Favours, baskets and toppers', 'shower-pots.jpg'],
+  ['sweets', 'Sweet treats', 'Pops, imli and candy favours', 'cherry-blast.jpg'],
+  ['return', 'Return gifts', 'Kits, jars and favours in bulk', 'plaster-kits.jpg'],
+  ['festive', 'Festive gift boxes', 'Diwali, Rakhi and more', 'diwali-cards.jpg'],
+  ['stone', 'Stone painting', 'Hand-painted keepsakes', 'stone'],
+  ['events', 'Event orders', 'Bulk orders for functions', 'p06.jpg']
+];
+/* Products: id, categories, photo, name, description, trending */
 const PRODUCTS = [
-  { id: 'sunflower', cat: 'Bouquets', img: 'b-sunflower.jpg', name: 'Single sunflower bouquet', desc: 'One bright chenille sunflower in a crisp white wrap, tied with a yellow satin bow.' },
-  { id: 'duo', cat: 'Bouquets', img: 'b-trio.jpg', name: 'Sunflower duo', desc: 'Two sunflowers with curled green leaves in a blush wrap and a golden ribbon.' },
-  { id: 'blush-lily', cat: 'Bouquets', img: 'b-whitelily.jpg', name: 'Blush lily bouquet', desc: 'Pale pink lilies on green chenille stems, finished with a yellow bow.' },
-  { id: 'stargazer', cat: 'Bouquets', img: 'b-pinklily.jpg', name: 'Stargazer lily bouquet', desc: 'Pink stargazer lilies edged in white, layered in coral mesh with a pink ribbon.' },
-  { id: 'noir', cat: 'Bouquets', img: 'b-blacklily.jpg', name: 'Black and gold lily bouquet', desc: 'Pink lilies against a black wrap with gold trim and a lilac ribbon.' },
-  { id: 'ruby', cat: 'Bouquets', img: 'b-red.jpg', name: 'Ruby red bouquet', desc: 'Red and white blooms in layered red mesh, tied with a yellow bow.' },
-  { id: 'candy', cat: 'Bouquets', img: 'b-carnation.jpg', name: 'Candy-stripe bouquet', desc: 'Red-and-white striped flowers with small white blossoms in a frosted wrap.' },
-  { id: 'pots', cat: 'Return gifts', img: 'b-minipots.jpg', name: 'Mini flower pots', desc: 'Palm-sized gerbera and lavender pots. Easy, pretty return gifts for any function.' },
-  { id: 'hamper', cat: 'Baby shower', img: 'p03.jpg', name: 'Boy or Girl? hamper', desc: 'Baskets of chocolates and treats with "Boy or Girl?" and teddy toppers, wrapped in pink net.' },
-  { id: 'pot-favour', cat: 'Baby shower', img: 'p04.jpg', name: 'Baby shower flower favour', desc: 'A single chenille lily in a little pot with a "Baby Shower" tag, made in sets for guests.' },
-  { id: 'shirt-tie', cat: 'Baby shower', img: 'p09.jpg', name: 'Shirt and tie favour', desc: 'Blue shirt-and-tie favour cards with a brooch on the tie and a "Baby Shower" tag.' },
-  { id: 'kits', cat: 'Return gifts', img: 'p10.jpg', name: 'Kids’ stationery kit', desc: 'Sketch pens, stamps, eraser and sharpener on a bottle-shaped card with a ribbon.' },
-  { id: 'pops', cat: 'Chocolates', img: '../video/poster3.jpg', name: 'Chocolate lollipops', desc: 'Flavoured chocolate pops in packs, like Cherry Berry Blast, Mango Tango and Fruit Mix.' }
+  /* chenille bouquets */
+  { id: 'flower-ball', cats: ['bouquets'], img: 'flower-ball.jpg', name: 'Hanging flower ball', desc: 'A round cluster of chenille lilies and blooms with pearl centres, made to hang or to hold.', hot: true },
+  { id: 'lily-blush', cats: ['bouquets'], img: 'lily-blush.jpg', name: 'Blush lily bouquet', desc: 'Three pink lilies with lilac centres in a gold-edged pink wrap and a satin bow.' },
+  { id: 'pink-lily', cats: ['bouquets'], img: 'pink-lily.jpg', name: 'Pink lily bouquet', desc: 'Pink-and-white lilies in a rose wrap with a satin bow and a green chenille stem.' },
+  { id: 'noir', cats: ['bouquets'], img: 'lily-noir.jpg', name: 'Black and gold lily bouquet', desc: 'Pink lilies against a black wrap with gold trim and a pink satin bow.' },
+  { id: 'lily-curl', cats: ['bouquets'], img: 'lily-curl.jpg', name: 'Lily bouquet with a black curl', desc: 'Pink-edged lilies, a black chenille swirl and a green leaf in a white-and-gold wrap.' },
+  { id: 'lily-babypink', cats: ['bouquets'], img: 'lily-babypink.jpg', name: 'Baby pink lily bouquet', desc: 'Soft pink lilies with dark green curls in a white-and-gold wrap and a yellow bow.' },
+  { id: 'candy-stripe', cats: ['bouquets'], img: 'candy-stripe.jpg', name: 'Candy-stripe bouquet', desc: 'Red-and-white striped blooms with white blossoms in a frosted wrap and red ribbon.' },
+  { id: 'ruby', cats: ['bouquets'], img: 'gerbera-red.jpg', name: 'Ruby red bouquet', desc: 'Red-and-white gerberas with red berries in a gold-edged red wrap and a yellow bow.' },
+  { id: 'sunflower', cats: ['bouquets'], img: 'sunflower-studio.jpg', name: 'Single sunflower bouquet', desc: 'One bright chenille sunflower in a crisp white wrap, tied with a yellow bow.' },
+  { id: 'duo', cats: ['bouquets'], img: 'b-trio.jpg', name: 'Sunflower duo', desc: 'Two sunflowers with curled green leaves in a blush wrap and a golden ribbon.' },
+  /* chocolate hampers */
+  { id: 'hamper-girl', cats: ['hampers'], img: 'hamper-girl.jpg', name: 'Just For You hamper', desc: 'Chocolates, money rolls, blue roses and fairy lights with a personalised caricature topper.', hot: true },
+  { id: 'hamper-pink', cats: ['hampers'], img: 'hamper-pink.jpg', name: 'Just For You hamper in pink', desc: 'The same hamper in blush pink: chocolates, money rolls, roses, fairy lights and a caricature topper.' },
+  { id: 'panda', cats: ['hampers'], img: 'panda-bouquet.jpg', name: 'Panda chocolate bouquet', desc: 'Dairy Milk, KitKat, Ferrero and money rolls in a gingham box with a panda topper and a big bow.' },
+  { id: 'hamper-duck', cats: ['hampers'], img: 'hamper-duck.jpg', name: 'Fairy-light chocolate bucket', desc: 'A glowing bucket of chocolates and money rolls with a cute character topper.' },
+  { id: 'hamper-rakhi', cats: ['hampers', 'festive'], img: 'hamper-rakhi.jpg', name: 'Raksha Bandhan hamper', desc: 'Chocolates and flowers with a personalised photo cut-out and a Rakhi tag.' },
+  { id: 'first-rakhi', cats: ['hampers', 'festive'], img: 'first-rakhi.jpg', name: 'First Raksha Bandhan hamper', desc: 'For a baby’s first Rakhi: hair clips, soft toys, chocolates and a personalised photo cut-out.' },
+  { id: 'rakhi-basket', cats: ['hampers', 'festive'], img: 'rakhi-basket.jpg', name: 'Rakhi treat basket', desc: 'A cellophane-wrapped basket of chocolates, clay, treats and a teddy topper.' },
+  /* baby shower */
+  { id: 'shower-pots', cats: ['baby', 'return'], img: 'shower-pots.jpg', name: 'Baby shower flower pots', desc: 'Mini chenille flowers in woven pots with pink or blue "Baby Shower" bows.', hot: true },
+  { id: 'gender-basket', cats: ['baby'], img: 'gender-basket.jpg', name: 'Boy or Girl? basket', desc: 'A net-trimmed basket of chocolates and treats with "Boy or Girl?", teddy and bottle toppers.' },
+  { id: 'frock-favours', cats: ['baby', 'return'], img: 'frock-favours.jpg', name: 'Frock favours', desc: 'Little lace-paper frocks in pink, blue and yellow with a gold charm. Pretty baby shower favours.' },
+  { id: 'shirt-tie', cats: ['baby', 'return'], img: 'shirt-tie.jpg', name: 'Shirt and tie favour', desc: 'Blue shirt-and-tie favour cards with a brooch on the tie and a "Baby Shower" tag.' },
+  { id: 'toppers', cats: ['baby'], img: 'toppers.jpg', name: 'Baby shower toppers', desc: 'Cake and décor toppers: Baby Love, Boy or Girl?, booties, prams and teddies.' },
+  { id: 'kits', cats: ['baby', 'return'], img: 'stationery-kits.jpg', name: 'Stationery favour kits', desc: 'Sketch pens, eraser and sharpener on a bottle-shaped "Baby Shower" card.' },
+  /* sweet treats */
+  { id: 'cherry-blast', cats: ['sweets', 'return'], img: 'cherry-blast.jpg', name: 'Cherry Berry Blast pops', desc: 'Chocolate lollipops with sprinkles, each tied with a pink bow and a label.', hot: true },
+  { id: 'imli', cats: ['sweets', 'return'], img: 'imli-bombs.jpg', name: 'Imli bombs', desc: 'Tangy tamarind sweets in bow-tied packs with a Niru Creation label.', hot: true },
+  { id: 'gemmy', cats: ['sweets', 'return'], img: 'gemmy-jars.jpg', name: 'Gemmy jars', desc: 'Mini glass jars of colourful gems with gold lids and pink twine bows.' },
+  { id: 'fruit-mint', cats: ['sweets', 'return'], img: 'fruit-mint.jpg', name: 'Fruit Mint pops', desc: 'Pastel fruit-and-mint candy pops with sky-blue bows.' },
+  { id: 'mango-tango', cats: ['sweets', 'return'], img: 'mango-tango.jpg', name: 'Mango Tango candies', desc: 'Mango candies on striped sticks in yellow-ribbon packs.' },
+  { id: 'chocoswirl', cats: ['sweets', 'return'], img: 'chocoswirl.jpg', name: 'ChocoSwirl', desc: 'Chocolate-coated balls in clear packs with blue bows.' },
+  { id: 'saunf-bliss', cats: ['sweets', 'return'], img: 'saunf-bliss.jpg', name: 'Saunf Bliss', desc: 'Colourful sugar-coated saunf in slim packs. A sweet after-meal favour.' },
+  /* return gifts */
+  { id: 'plaster-kits', cats: ['return'], img: 'plaster-kits.jpg', name: 'DIY plaster painting kit', desc: 'Four plaster shapes, paints and a brush in a window box. Garden, teddy, sea and sky themes.', hot: true },
+  { id: 'pots', cats: ['return'], img: 'b-minipots.jpg', name: 'Mini flower pots', desc: 'Palm-sized gerbera and lavender pots. Easy, pretty return gifts.' },
+  { id: 'stones', cats: ['stone', 'return'], img: 'stone', name: 'Hand-painted stones', desc: 'Pebbles painted with names, mandalas, flowers or quotes. Single keepsakes or sets for guests.', hot: true },
+  /* festive */
+  { id: 'diwali-cards', cats: ['festive'], img: 'diwali-cards.jpg', name: 'Diwali card-party box', desc: 'A deck of cards, playing-card cookies and a painted tin. Made for Diwali card parties.', hot: true },
+  { id: 'diwali-kit', cats: ['festive', 'return'], img: 'diwali-kit.jpg', name: 'Kids’ Diwali painting kit', desc: 'Shapes to paint, paints, a chocolate and a character cut-out in a gift box.' },
+  { id: 'candle-box', cats: ['festive'], img: 'candle-box.jpg', name: 'Candle gift box', desc: 'Two flower candles in ceramic bowls with a painted tin, in a window gift box.' },
+  { id: 'candle-bowl', cats: ['festive', 'return'], img: 'candle-bowl.jpg', name: 'Flower candle bowl', desc: 'A wax candle in a pink ceramic bowl, topped with wax flowers and gold flakes.' }
 ];
-const HERO = [
-  ['b-trio.jpg', 'Sunflowers'], ['p05.jpg', 'Baby shower'], ['b-pinklily.jpg', 'Lilies'],
-  ['p10.jpg', 'Return gifts'], ['b-carnation.jpg', 'Bouquets']
-];
-const OCCASIONS = [
-  ['Baby shower', 'p05.jpg', 'Hampers, favours and toppers'],
-  ['Birthday', 'p11.jpg', 'Return-gift kits and chocolate pops'],
-  ['Wedding or haldi', 'b-whitelily.jpg', 'Bouquets and guest favours'],
-  ['Festival', 'b-trio.jpg', 'Gift bouquets and hampers'],
-  ['Corporate gifting', 'b-blacklily.jpg', 'Matching sets with your tags']
-];
+const STONE_IDEAS = ['Name stones', 'Mandala stones', 'Flowers and leaves', 'Little creatures', 'Quote stones', 'Return-gift sets'];
+const TRENDING = ['stones', 'plaster-kits', 'cherry-blast', 'hamper-girl', 'shower-pots', 'diwali-cards', 'flower-ball', 'imli'];
+const HERO = [['lily-blush.jpg', 'Bouquets'], ['hamper-girl.jpg', 'Hampers'], ['shower-pots.jpg', 'Baby shower'], ['cherry-blast.jpg', 'Sweet treats'], ['flower-ball.jpg', 'Flower ball']];
 const GALLERY = [
-  ['p12.jpg', 'Bouquets and mini pots, ready for pickup'], ['p05.jpg', 'Baby shower hampers'],
-  ['p08.jpg', 'Kids’ stationery kits'], ['p04.jpg', 'Flower pot favours'],
-  ['p09.jpg', 'Shirt and tie favours'], ['p03.jpg', 'Hampers lined up for a baby shower'],
-  ['p06.jpg', 'A full baby shower order'], ['p10.jpg', 'Stationery return gifts'],
-  ['p01.jpg', 'Boy or Girl? hampers'], ['p07.jpg', 'Shirt and tie favours, packed'],
-  ['p11.jpg', 'Kits ready to go']
+  ['bouquet-sofa.jpg', 'A day’s bouquet orders, lined up'], ['bouquet-lineup.jpg', 'The chenille bouquet collection'],
+  ['hand-bouquet.jpg', 'A hand-held chenille bouquet'], ['hamper-duck.jpg', 'Fairy-light chocolate bucket'],
+  ['p12.jpg', 'Bouquets and mini pots, ready for pickup'], ['hamper-rakhi.jpg', 'Raksha Bandhan hamper'],
+  ['shower-pots-2.jpg', 'Baby shower flower pots'], ['p05.jpg', 'Baby shower hampers'],
+  ['first-rakhi.jpg', 'First Raksha Bandhan hamper'], ['p08.jpg', 'Kids’ stationery kits'],
+  ['candle-box.jpg', 'Candle gift box'], ['flower-ball.jpg', 'Hanging flower ball'],
+  ['p03.jpg', 'Boy or Girl? hampers'], ['gemmy-jars.jpg', 'Gemmy jars'],
+  ['panda-bouquet.jpg', 'Panda chocolate bouquet'], ['p06.jpg', 'A full baby shower order'],
+  ['imli-bombs.jpg', 'Imli bombs'], ['p04.jpg', 'Flower pot favours']
 ];
 const REELS = [
   ['v1.mp4', 'poster1.jpg', 'Baby shower hampers'], ['v2.mp4', 'poster2.jpg', 'Chocolate lollipops'],
@@ -57,17 +93,40 @@ const toastEl = $('#toast');
 let toastT;
 const toast = m => { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2200); };
 
-/* ---------- enquiry list ---------- */
-let bag = [];
-try { bag = JSON.parse(localStorage.getItem('niru-enquiry') || '[]').filter(x => x && (PRODUCTS.some(p => p.id === x.id) || x.cfg)); } catch (e) { bag = []; }
-const save = () => { try { localStorage.setItem('niru-enquiry', JSON.stringify(bag)); } catch (e) {} };
-const inBag = id => bag.some(x => x.id === id);
-const prod = id => PRODUCTS.find(p => p.id === id);
+/* ---------- WhatsApp ---------- */
+const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="currentColor"/><path d="M8.6 7.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.7 1.2 1.6 2.1 2.9 2.7.2.1.4.1.5 0l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.6.5-1.5.7-2.5.4-1.4-.4-3-1.3-4.3-2.7-1.2-1.3-1.9-2.6-2-3.6-.1-.9.1-1.7.6-2.4z" fill="var(--wa-bg,#1f9d55)"/></svg>';
+document.querySelectorAll('[data-ico=wa]').forEach(s => { s.innerHTML = WA_ICON; });
+const wa = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+const askAbout = name => wa(`Hi Niru Creation! I'm interested in the *${name}*. Could you share the price, options and how soon it can be ready?`);
+const HELLO = wa('Hi Niru Creation! I found you on your website and would like to place an order.');
+['#navWa', '#heroWa', '#ctWa', '#fab'].forEach(s => { $(s).href = HELLO; });
+$('#stoneWa').href = askAbout('hand-painted stones');
+$('#lbWa').href = HELLO;
+const waBtn = (p, cls = '') => `<a class="btn wa small ${cls}" href="${askAbout(p.name)}" target="_blank" rel="noopener"><span class="ico">${WA_ICON}</span><span class="tl">Enquire on WhatsApp</span><span class="ts">Enquire</span></a>`;
+
+/* ---------- painted stones illustration ---------- */
+const stones = (w = 600, h = 380) => {
+  const peb = (x, y, rx, ry, rot, art, base) => `<g transform="translate(${x} ${y}) rotate(${rot})">
+    <ellipse cx="6" cy="${ry * .78}" rx="${rx * .95}" ry="${ry * .3}" fill="#6b4d5f" opacity=".18"/>
+    <path d="M${-rx} 0 C${-rx} ${-ry * 1.1} ${rx * .9} ${-ry * 1.15} ${rx} ${-ry * .1} C${rx * 1.05} ${ry * .9} ${-rx * .8} ${ry * 1.05} ${-rx} 0Z" fill="url(#rock)"/>
+    <path d="M${-rx * .92} ${-ry * .1} C${-rx * .85} ${-ry * .85} ${rx * .55} ${-ry * 1} ${rx * .8} ${-ry * .45}" fill="none" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+    ${base ? `<path d="M${-rx * .82} 0 C${-rx * .82} ${-ry * .88} ${rx * .74} ${-ry * .92} ${rx * .82} ${-ry * .08} C${rx * .86} ${ry * .74} ${-rx * .66} ${ry * .86} ${-rx * .82} 0Z" fill="${base}"/>` : ''}${art}</g>`;
+  const ring = (n, r, rad, col) => Array.from({ length: n }, (_, i) => { const a = i / n * 6.283; return `<circle cx="${(Math.cos(a) * r).toFixed(1)}" cy="${(Math.sin(a) * r * .82).toFixed(1)}" r="${rad}" fill="${col}"/>`; }).join('');
+  const mandala = `<circle r="9" fill="#f4b400"/>` + ring(8, 20, 5, '#d23a73') + ring(14, 34, 4, '#2d6aa1') + ring(20, 48, 3.2, '#2f8a6e') + ring(26, 60, 2.4, '#f4b400');
+  const flower = Array.from({ length: 6 }, (_, i) => `<ellipse rx="11" ry="24" cy="-22" fill="#f7b6cd" stroke="#d23a73" stroke-width="2.5" transform="rotate(${i * 60})"/>`).join('') + `<circle r="10" fill="#f4b400"/>` + `<path d="M-48 30 q20 -14 34 4" stroke="#2f8a6e" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  const bug = `<path d="M-38 12 A38 38 0 0 1 38 12Z" fill="#e23d4f" stroke="#2b1a24" stroke-width="3"/><path d="M0 -26 V12" stroke="#2b1a24" stroke-width="3"/><circle cx="0" cy="-30" r="12" fill="#2b1a24"/><circle cx="-18" cy="-6" r="6" fill="#2b1a24"/><circle cx="18" cy="-6" r="6" fill="#2b1a24"/><circle cx="-10" cy="-18" r="4" fill="#2b1a24"/><circle cx="10" cy="-18" r="4" fill="#2b1a24"/><circle cx="-5" cy="-33" r="2.5" fill="#fff"/><circle cx="5" cy="-33" r="2.5" fill="#fff"/>`;
+  const name = `<text y="8" text-anchor="middle" font-family="Great Vibes, cursive" font-size="40" fill="#fff">Riya</text>` + [-44, 44].map(x => `<path transform="translate(${x} -16) scale(.55)" d="M0 8 C-14 -4 -10 -16 0 -9 C10 -16 14 -4 0 8Z" fill="#f7b6cd"/>`).join('');
+  const sun = Array.from({ length: 14 }, (_, i) => `<ellipse rx="6" ry="16" cy="-24" fill="#f7c531" stroke="#d99a00" stroke-width="2" transform="rotate(${i * 25.7})"/>`).join('') + `<circle r="14" fill="#5a3417"/>` + ring(10, 7, 1.8, '#8a5a2b');
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Hand-painted stones"><defs><linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e4e0"/><stop offset="1" stop-color="#bdb3ad"/></linearGradient></defs>
+    ${peb(170, 120, 105, 82, -8, mandala, '#33172c')}${peb(430, 110, 88, 70, 10, name, '#2d6aa1')}${peb(110, 285, 78, 60, 6, bug, '')}${peb(300, 280, 92, 70, -4, flower, '#e2f0fc')}${peb(500, 290, 74, 58, 12, sun, '#2f8a6e')}</svg>`;
+};
+$('#stoneFig').innerHTML = stones();
+$('#stoneIdeas').innerHTML = STONE_IDEAS.map(i => `<li>${i}</li>`).join('');
 
 /* ---------- lightbox ---------- */
 const lb = $('#lb');
 let lbList = [], lbI = 0;
-const lbShow = () => { const [src, cap] = lbList[lbI]; $('#lbImg').src = src; $('#lbImg').alt = cap; $('#lbCap').textContent = cap; };
+const lbShow = () => { const [src, cap, ask] = lbList[lbI]; $('#lbImg').src = src; $('#lbImg').alt = cap; $('#lbCap').textContent = cap; $('#lbWa').href = askAbout(ask || cap); };
 const openLb = (list, i) => { lbList = list; lbI = i; lbShow(); if (lb.showModal) lb.showModal(); else lb.setAttribute('open', ''); };
 const stepLb = d => { lbI = (lbI + d + lbList.length) % lbList.length; lbShow(); };
 $('#lbPrev').onclick = () => stepLb(-1);
@@ -77,39 +136,46 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') stepLb(-1); if (e.key === 'ArrowRight') stepLb(1); });
 
 /* ---------- hero tags ---------- */
-const heroList = HERO.map(([f, c]) => [IMG + f, c]);
 const DROP = [24, 34, 38, 34, 24];
+const heroList = HERO.map(([f, c]) => [IMG + f, c]);
 $('#heroTags').innerHTML = HERO.map(([f, c], i) => `<div class="tag" style="--m:${DROP[i]}px" data-i="${i}" role="button" tabindex="0" aria-label="View ${c}"><figure><img src="${IMG + f}" alt="${c}" ${i > 1 ? 'loading="lazy"' : ''}><figcaption>${c}</figcaption></figure></div>`).join('');
 $('#heroTags').addEventListener('click', e => { const t = e.target.closest('.tag'); if (t) openLb(heroList, +t.dataset.i); });
 $('#heroTags').addEventListener('keydown', e => { const t = e.target.closest('.tag'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(heroList, +t.dataset.i); } });
 
-/* ---------- collection ---------- */
-let cat = 'All';
-const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
-const renderChips = () => {
-  $('#chips').innerHTML = CATS.map(c => `<button class="chip" aria-pressed="${c === cat}" data-c="${c}">${c}</button>`).join('');
-};
-const shown = () => PRODUCTS.filter(p => cat === 'All' || p.cat === cat);
+/* ---------- categories + collection ---------- */
+const pic = (img, alt, lazy = true) => img === 'stone' ? `<div class="stonepic">${stones()}</div>` : `<img src="${IMG + img}" alt="${alt}" ${lazy ? 'loading="lazy"' : ''}>`;
+$('#cats').innerHTML = CATEGORIES.map(([id, n, d, img]) => `<a href="${id === 'events' ? '#events' : id === 'stone' ? '#stone' : '#shop'}" data-c="${id}"><span class="cimg">${pic(img, '')}</span><b>${n}</b><span>${d}</span></a>`).join('');
+let cat = 'all';
+const FILTERS = [['all', 'All'], ...CATEGORIES.filter(c => c[0] !== 'events').map(c => [c[0], c[1]])];
+const shown = () => PRODUCTS.filter(p => cat === 'all' || p.cats.includes(cat));
+const catName = id => (CATEGORIES.find(c => c[0] === id) || [, ''])[1];
+const card = (p, i, list) => `<article class="card">
+    <button class="ph" data-i="${i}" data-list="${list}" aria-label="View ${p.name} larger" ${p.img === 'stone' ? 'disabled' : `style="--bg:url('${IMG + p.img}')"`}>${p.img === 'stone' ? pic('stone') : `<img src="${IMG + p.img}" alt="${p.name}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.15)this.parentNode.classList.add('wide')">`}${p.hot ? '<span class="badge">Trending</span>' : ''}</button>
+    <span class="cat">${catName(p.cats[0])}</span><h3>${p.name}</h3><p>${p.desc}</p>${waBtn(p)}</article>`;
+const renderChips = () => { $('#chips').innerHTML = FILTERS.map(([id, n]) => `<button class="chip" aria-pressed="${id === cat}" data-c="${id}">${n}</button>`).join(''); };
 const renderGrid = () => {
-  const list = shown();
-  $('#grid').innerHTML = list.map((p, i) => `<article class="card">
-      <button class="ph" data-i="${i}" aria-label="View ${p.name} larger"><img src="${IMG + p.img}" alt="${p.name}" loading="lazy"></button>
-      <span class="cat">${p.cat}</span><h3>${p.name}</h3><p>${p.desc}</p>
-      <button class="btn small ${inBag(p.id) ? '' : 'ghost'} add" data-id="${p.id}" aria-pressed="${inBag(p.id)}">${inBag(p.id) ? check + 'Added' : plus + 'Add to enquiry'}</button>
-    </article>`).join('') || '<p class="empty">Nothing here yet.</p>';
+  const l = shown();
+  $('#grid').innerHTML = l.map((p, i) => card(p, i, 'shop')).join('');
+  $('#count').textContent = `${l.length} ${l.length === 1 ? 'design' : 'designs'}${cat === 'all' ? '' : ' in ' + catName(cat)}`;
 };
-$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.c; renderChips(); renderGrid(); });
-$('#grid').addEventListener('click', e => {
-  const ph = e.target.closest('.ph');
-  if (ph) { const l = shown(); openLb(l.map(p => [IMG + p.img, p.name]), +ph.dataset.i); return; }
-  const a = e.target.closest('.add');
-  if (!a) return;
-  const id = a.dataset.id;
-  if (inBag(id)) { bag = bag.filter(x => x.id !== id); toast('Removed from your enquiry'); }
-  else { bag.push({ id, qty: 1 }); toast('Added to your enquiry'); }
-  sync();
-});
+const setCat = c => { cat = c; renderChips(); renderGrid(); };
+$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setCat(b.dataset.c); });
+$('#cats').addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '#shop') setCat(a.dataset.c); });
+const trendList = TRENDING.map(id => PRODUCTS.find(p => p.id === id));
+$('#trow').innerHTML = trendList.map((p, i) => card(p, i, 'trend')).join('');
+const openFrom = e => {
+  const ph = e.target.closest('.ph'); if (!ph || ph.disabled) return;
+  const src = ph.dataset.list === 'trend' ? trendList : shown();
+  const l = src.filter(p => p.img !== 'stone');
+  const p = src[+ph.dataset.i];
+  openLb(l.map(x => [IMG + x.img, x.name, x.name]), l.indexOf(p));
+};
+$('#grid').addEventListener('click', openFrom);
+$('#trow').addEventListener('click', openFrom);
+const slide = (row, d) => { row.scrollBy({ left: d * (row.firstElementChild.offsetWidth + 20), behavior: 'smooth' }); };
+$('#tPrev').onclick = () => slide($('#trow'), -1);
+$('#tNext').onclick = () => slide($('#trow'), 1);
+$('#trow').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') slide($('#trow'), -1); if (e.key === 'ArrowRight') slide($('#trow'), 1); });
 
 /* ---------- bouquet builder ---------- */
 const TYPES = [['lily', 'Lily', 'lilies'], ['rose', 'Rose', 'roses'], ['sunflower', 'Sunflower', 'sunflowers'], ['gerbera', 'Gerbera', 'gerberas'], ['tulip', 'Tulip', 'tulips'], ['mix', 'Mixed', 'mixed flowers']];
@@ -182,6 +248,7 @@ const renderBq = () => {
   $('#bq').innerHTML = draw(cfg, false, k !== lastK); lastK = k;
   $('#bqSum').textContent = describe(cfg).replace(/^./, c => c.toUpperCase());
   const st = $('#stems'); st.style.setProperty('--p', ((cfg.n - 1) / 11 * 100) + '%'); $('#stemsOut').textContent = cfg.n;
+  $('#bqWa').href = wa(`Hi Niru Creation! I designed a bouquet on your website: *${describe(cfg)}*${cfg.msg ? `, with the tag "${cfg.msg}"` : ''}. Could you share the price and timing?`);
 };
 const pick = (sel, key, num) => $(sel).addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; cfg[key] = num ? +b.dataset.k : b.dataset.k; renderCtrls(); renderBq(); });
 pick('#fType', 'type'); pick('#fCol', 'col', 1); pick('#fWrap', 'wrap', 1); pick('#fRib', 'rib', 1);
@@ -192,12 +259,37 @@ $('#surprise').onclick = () => {
   cfg = { ...cfg, type: TYPES[r(TYPES.length)][0], col: r(PETALS.length), n: 1 + r(12), wrap: r(WRAPS.length), rib: r(RIBBONS.length) };
   $('#stems').value = cfg.n; renderCtrls(); renderBq();
 };
-$('#addBq').onclick = () => { bag.push({ id: 'bq' + Date.now(), qty: 1, cfg: { ...cfg } }); sync(); toast('Your bouquet is in the enquiry'); };
 
-/* ---------- occasions, reels, gallery ---------- */
-$('#occ').innerHTML = OCCASIONS.map(([n, f, d]) => `<a href="#contact" data-o="${n}"><img src="${IMG + f}" alt="" loading="lazy"><div><b>${n}</b><span>${d}</span></div></a>`).join('');
-$('#occ').addEventListener('click', e => { const a = e.target.closest('a'); if (a) $('#fOcc').value = a.dataset.o; });
+/* ---------- event orders ---------- */
+const WANTS = ['Return gifts', 'Favours', 'Chocolate hampers', 'Bouquets', 'Painted stones', 'Gift boxes'];
+$('#eWants').innerHTML = WANTS.map((w, i) => `<label class="ck"><input type="checkbox" id="ew${i}" value="${w}"><span>${w}</span></label>`).join('');
+const niceDate = v => { if (!v) return ''; const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
+$('#evForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#eName').value.trim();
+  if (!name) { $('#eName').focus(); toast('Please add your name'); return; }
+  const wants = [...document.querySelectorAll('#eWants input:checked')].map(i => i.value);
+  const v = id => $(id).value.trim();
+  const msg = [
+    'Hi Niru Creation! I would like to place an *event order*.', '',
+    'Name: ' + name,
+    'Event: ' + $('#eType').value,
+    v('#eDate') && 'Date: ' + niceDate(v('#eDate')),
+    v('#eQty') && 'Guests: ' + v('#eQty'),
+    v('#eCity') && 'City: ' + v('#eCity'),
+    v('#eBudget') && 'Budget: ' + v('#eBudget'),
+    wants.length && 'Interested in: ' + wants.join(', '),
+    v('#eMsg') && 'Theme / notes: ' + v('#eMsg')
+  ].filter(Boolean).join('\n');
+  const url = wa(msg);
+  const done = $('#evDone');
+  done.hidden = false;
+  done.innerHTML = `<b>Your enquiry is ready.</b><span class="hint">If WhatsApp didn't open, tap the button below and press send.</span><div class="cta"><a class="btn wa" href="${url}" target="_blank" rel="noopener"><span class="ico">${WA_ICON}</span>Open WhatsApp</a></div>`;
+  const w = window.open(url, '_blank', 'noopener');
+  if (!w) done.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
 
+/* ---------- reels ---------- */
 const play = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.9)"/><path d="M26 20l18 12-18 12z" fill="#d23a73"/></svg>';
 $('#reels').innerHTML = REELS.map(([v, p, c, w]) => `<div class="reel${w ? ' wide' : ''}"><video src="assets/video/${v}" poster="assets/video/${p}" preload="none" playsinline muted loop></video><button aria-label="Play: ${c}">${play}<span>${c}</span></button></div>`).join('');
 $('#reels').addEventListener('click', e => {
@@ -206,86 +298,29 @@ $('#reels').addEventListener('click', e => {
   document.querySelectorAll('.reel').forEach(o => { if (o !== r) { o.querySelector('video').pause(); o.classList.remove('playing'); } });
   if (v.paused) { const pr = v.play(); if (pr) pr.catch(() => {}); r.classList.add('playing'); } else { v.pause(); r.classList.remove('playing'); }
 });
-const scrollReels = d => { const row = $('#reels'); row.scrollBy({ left: d * (row.firstElementChild.offsetWidth + 18), behavior: 'smooth' }); };
-$('#rPrev').onclick = () => scrollReels(-1);
-$('#rNext').onclick = () => scrollReels(1);
-$('#reels').tabIndex = 0;
-$('#reels').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') scrollReels(-1); if (e.key === 'ArrowRight') scrollReels(1); });
+$('#rPrev').onclick = () => slide($('#reels'), -1);
+$('#rNext').onclick = () => slide($('#reels'), 1);
 
+/* ---------- gallery ---------- */
 const galList = GALLERY.map(([f, c]) => [IMG + f, c]);
 $('#gal').innerHTML = GALLERY.map(([f, c], i) => `<button data-i="${i}" aria-label="View: ${c}"><img src="${IMG + f}" alt="${c}" loading="lazy"></button>`).join('');
 $('#gal').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openLb(galList, +b.dataset.i); });
 
-/* ---------- drawer ---------- */
-const drawer = $('#drawer'), scrim = $('#scrim');
-const openDrawer = on => { drawer.classList.toggle('open', on); scrim.classList.toggle('on', on); drawer.setAttribute('aria-hidden', !on); if (on) $('#closeDrawer').focus(); };
-$('#bagBtn').onclick = () => openDrawer(true);
-$('#closeDrawer').onclick = () => openDrawer(false);
-scrim.onclick = () => openDrawer(false);
-$('#toForm').onclick = () => openDrawer(false);
-$('#clearBag').onclick = () => { bag = []; sync(); toast('Enquiry list cleared'); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) openDrawer(false); });
-const label = x => x.cfg ? 'Custom bouquet' : prod(x.id).name;
-const renderBag = () => {
-  $('#bagCount').textContent = bag.reduce((a, x) => a + x.qty, 0);
-  $('#bagList').innerHTML = bag.length ? bag.map((x, i) => `<li>
-      ${x.cfg ? `<svg class="bq" viewBox="60 20 280 420">${draw(x.cfg, true)}</svg>` : `<img src="${IMG + prod(x.id).img}" alt="">`}
-      <div><b>${esc(label(x))}</b>${x.cfg ? `<small>${esc(describe(x.cfg))}${x.cfg.msg ? `, tag: “${esc(x.cfg.msg)}”` : ''}</small>` : `<small>${prod(x.id).cat}</small>`}
-        <div class="qty"><button data-a="-" data-i="${i}" aria-label="Fewer">&minus;</button><input type="number" min="1" value="${x.qty}" data-i="${i}" aria-label="Quantity"><button data-a="+" data-i="${i}" aria-label="More">+</button></div></div>
-      <button class="x" data-a="x" data-i="${i}" aria-label="Remove">&times;</button></li>`).join('')
-    : '<li style="display:block;color:var(--soft);border:0;padding-top:24px">Nothing yet. Tap “Add to enquiry” on anything you like, or design your own bouquet.</li>';
-  $('#picked').innerHTML = bag.length ? bag.map(x => `<span>${esc(label(x))} × ${x.qty}</span>`).join('') : '<span>Nothing added yet, that’s fine. Just describe what you need.</span>';
-};
-$('#bagList').addEventListener('click', e => {
-  const b = e.target.closest('[data-a]'); if (!b) return;
-  const i = +b.dataset.i, a = b.dataset.a;
-  if (a === 'x') bag.splice(i, 1); else bag[i].qty = Math.max(1, bag[i].qty + (a === '+' ? 1 : -1));
-  sync();
-});
-$('#bagList').addEventListener('change', e => { if (e.target.matches('input')) { bag[+e.target.dataset.i].qty = Math.max(1, Math.round(+e.target.value) || 1); sync(); } });
-const sync = () => { save(); renderBag(); renderGrid(); };
-
 /* ---------- contact ---------- */
-const wa = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#25a95f"/><path d="M13 31l1.6-5A9 9 0 1 1 18 29.5z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>';
 const ph = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="var(--rose)"/><path d="M16 13h4l2 5-2.5 1.5a11 11 0 0 0 5 5L26 22l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 14 15a2 2 0 0 1 2-2z" fill="#fff"/></svg>';
 const em = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="var(--skyd)"/><rect x="12" y="15" width="20" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M12 16l10 7 10-7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>';
 const ig = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#e0679a"/><rect x="13" y="13" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="22" r="4.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="27.3" cy="16.7" r="1.3" fill="#fff"/></svg>';
-$('#ways').innerHTML = `<a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${wa}WhatsApp ${CONFIG.phoneShow}</a>
-  <a href="tel:+${CONFIG.whatsapp}">${ph}Call ${CONFIG.phoneShow}</a>
-  <a href="mailto:${CONFIG.email}">${em}${CONFIG.email}</a>
-  <a href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">${ig}@${CONFIG.instagram}</a>`;
+const wac = `<span class="wac">${WA_ICON}</span>`;
+$('#ways').innerHTML = `<a href="${HELLO}" target="_blank" rel="noopener">${wac}<span>WhatsApp<small>${CONFIG.phoneShow}</small></span></a>
+  <a href="tel:+${CONFIG.whatsapp}">${ph}<span>Call<small>${CONFIG.phoneShow}</small></span></a>
+  ${CONFIG.email ? `<a href="mailto:${CONFIG.email}">${em}<span>Email<small>${CONFIG.email}</small></span></a>` : ''}
+  ${CONFIG.instagram ? `<a href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">${ig}<span>Instagram<small>@${CONFIG.instagram}</small></span></a>` : ''}`;
 $('#sampleNote').hidden = !CONFIG.sample;
-
-const niceDate = v => { if (!v) return ''; const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
-$('#form').addEventListener('submit', e => {
-  e.preventDefault();
-  const name = $('#fName').value.trim();
-  if (!name) { $('#fName').focus(); toast('Please add your name'); return; }
-  const lines = [
-    'Hello Niru Creation! I would like to enquire.', '',
-    'Name: ' + name,
-    $('#fPhone').value.trim() && 'Phone: ' + $('#fPhone').value.trim(),
-    'Occasion: ' + $('#fOcc').value,
-    $('#fDate').value && 'Date needed: ' + niceDate($('#fDate').value),
-    'Quantity: ' + ($('#fQty').value || 1),
-    $('#fBudget').value.trim() && 'Budget: ' + $('#fBudget').value.trim(),
-    bag.length && '\nItems:\n' + bag.map(x => '- ' + label(x) + ' x ' + x.qty + (x.cfg ? ' (' + describe(x.cfg) + (x.cfg.msg ? ', tag: "' + x.cfg.msg + '"' : '') + ')' : '')).join('\n'),
-    $('#fMsg').value.trim() && '\nMessage: ' + $('#fMsg').value.trim()
-  ].filter(Boolean).join('\n');
-  const done = $('#done');
-  done.hidden = false;
-  done.innerHTML = `<b>Your message is ready.</b><span class="hint">Tap below to open WhatsApp with it filled in, then press send.</span>
-    <div class="cta"><a class="btn" id="waGo" target="_blank" rel="noopener">${wa.replace('viewBox', 'width="22" height="22" viewBox')}Open WhatsApp</a><button type="button" class="btn ghost" id="copyMsg">Copy message</button><a class="btn ghost" id="mailGo">Email instead</a></div>`;
-  $('#waGo').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines)}`;
-  $('#mailGo').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Enquiry from ' + name)}&body=${encodeURIComponent(lines)}`;
-  $('#copyMsg').onclick = () => { navigator.clipboard?.writeText(lines).then(() => toast('Message copied'), () => toast('Copy not allowed here')); };
-  done.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-});
 
 /* ---------- nav ---------- */
 $('#menuBtn').onclick = () => { const l = $('#links'), o = !l.classList.contains('open'); l.classList.toggle('open', o); $('#menuBtn').setAttribute('aria-expanded', o); };
 $('#links').addEventListener('click', e => { if (e.target.closest('a')) { $('#links').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', false); } });
 $('#yr').textContent = new Date().getFullYear();
 
-renderChips(); renderGrid(); renderCtrls(); renderBq(); renderBag();
+renderChips(); renderGrid(); renderCtrls(); renderBq();
 }
