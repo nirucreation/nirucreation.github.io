@@ -3,7 +3,7 @@
 const CONFIG = {
   whatsapp: '919022398987',          // country code + number, digits only
   phoneShow: '+91 90223 98987',
-  email: 'nidhij758@gmail.com',
+  email: 'nirucreationofficial@gmail.com',
   instagram: 'niru_creationss',       // Instagram handle (without @); shows the Instagram card
   address: ['B/707 Krishna Kunj, Salasar Brij Bhoomi', 'Opposite Maxus Mall, Bhayander West', 'Thane 401101'],
   sample: false
